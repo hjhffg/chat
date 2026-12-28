@@ -1,0 +1,81 @@
+:root { --ink: #19202b; --muted: #7d8491; --line: #eaedf2; --primary: #7457df; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #f5f6fa; color: var(--ink); font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+.visitor-app { width: min(480px, 100%); height: min(760px, calc(100vh - 40px)); min-height: 520px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 16px 50px #2c324012; overflow: hidden; }
+.visitor-header { height: 70px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; }
+.visitor-header strong, .visitor-header span:not(.visitor-status) { display: block; }
+.visitor-header strong { font-size: 13px; }
+.visitor-header div:nth-child(2) span { margin-top: 3px; font-size: 11px; color: var(--muted); }
+.visitor-status { margin-left: auto; color: var(--muted); font-size: 11px; }
+.visitor-status.online { color: #29915b; }
+.welcome-view { margin: auto; width: 100%; max-width: 360px; padding: 30px; }
+.welcome-icon { width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: #f1eefc; color: var(--primary); font-size: 24px; }
+.welcome-view h1 { margin: 20px 0 7px; font-size: 22px; }
+.welcome-view p { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+.welcome-view label { display: block; margin-bottom: 7px; font-size: 12px; }
+.welcome-view input { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; outline-color: var(--primary); }
+.primary-button { border: 0; border-radius: 8px; padding: 10px 16px; background: var(--primary); color: white; font-size: 12px; }
+.welcome-view .primary-button { width: 100%; margin-top: 12px; height: 42px; }
+.visitor-chat { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.visitor-chat-heading { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.agent-avatar { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #e8e4fa; color: var(--primary); font-size: 11px; font-weight: 700; }
+.visitor-chat-heading strong, .visitor-chat-heading span { display: block; font-size: 12px; }
+.visitor-chat-heading span { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.visitor-chat-heading i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #43bc78; }
+.visitor-messages { flex: 1; overflow-y: auto; padding: 20px 16px; background: #fbfbfd; }
+.chat-message { max-width: 85%; margin-bottom: 16px; }
+.chat-message.visitor-message { margin-left: auto; text-align: right; }
+.message-sender { display: block; margin-bottom: 5px; color: #9298a5; font-size: 10px; }
+.bubble { display: inline-block; padding: 9px 11px; border: 1px solid var(--line); border-radius: 11px 11px 11px 3px; background: white; text-align: left; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.visitor-message .bubble { border: 0; border-radius: 11px 11px 3px 11px; background: var(--primary); color: white; }
+.bubble img { display: block; max-width: 220px; max-height: 220px; border-radius: 7px; }
+.visitor-composer { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
+.visitor-tools { display: flex; gap: 5px; }
+.visitor-tools button { border: 0; border-radius: 6px; padding: 6px 8px; background: transparent; color: #727987; font-size: 11px; }
+.visitor-tools button:hover { background: #f5f3fc; color: var(--primary); }
+.visitor-composer textarea { width: 100%; height: 70px; resize: none; border: 0; outline: 0; padding: 9px 0; font-size: 13px; }
+.visitor-send-row { display: flex; align-items: center; justify-content: space-between; }
+.visitor-send-row span { color: #adb2bc; font-size: 10px; }
+.visitor-call-panel { position: fixed; right: 24px; bottom: 24px; z-index: 4; width: min(420px, calc(100vw - 32px)); padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: white; box-shadow: 0 12px 45px #252a382e; }
+.visitor-call-panel>strong { display: block; margin-bottom: 10px; font-size: 13px; }
+.visitor-call-stage { position: relative; height: 220px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: #222633; color: white; }
+.visitor-call-stage video { width: 100%; height: 100%; object-fit: cover; }
+#visitor-local-video { position: absolute; right: 8px; bottom: 8px; width: 105px; height: 76px; border: 1px solid #fff8; border-radius: 7px; background: #394052; }
+.visitor-call-panel.audio-only .visitor-call-stage { background: #34304a; }
+.visitor-call-panel.audio-only .visitor-call-stage video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.visitor-call-controls { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.visitor-call-controls button, #incoming-call-dialog button { border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: white; font-size: 11px; }
+.visitor-call-controls .hangup-button, .hangup-button { border: 0; background: #e4515e; color: white; }
+dialog { width: min(360px, calc(100vw - 30px)); border: 1px solid var(--line); border-radius: 14px; padding: 23px; box-shadow: 0 18px 50px #1518272e; }
+dialog::backdrop { background: #1b1d2b66; }
+dialog h2 { margin: 0 0 9px; font-size: 18px; }
+dialog p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.toast { position: fixed; left: 50%; bottom: 22px; z-index: 6; transform: translateX(-50%); padding: 10px 14px; border-radius: 8px; background: #242938; color: white; font-size: 12px; box-shadow: 0 5px 22px #0002; }
+@media (max-width: 520px) {
+  html { width: 100%; height: 100%; }
+  body { width: 100%; height: 100vh; height: 100dvh; min-height: 0; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); overflow: hidden; }
+  .visitor-app { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .visitor-header { flex: 0 0 60px; padding: 0 14px; }
+  .welcome-view { padding: 24px; }
+  .welcome-view input, .welcome-view .primary-button { min-height: 48px; font-size: 16px; }
+  .visitor-chat { min-height: 0; }
+  .visitor-chat-heading { flex: 0 0 auto; padding: 11px 14px; }
+  .visitor-messages { min-height: 0; padding: 16px 12px; }
+  .chat-message { max-width: 90%; }
+  .visitor-composer { flex: 0 0 auto; padding: 8px 12px max(10px, env(safe-area-inset-bottom)); }
+  .visitor-tools { min-height: 44px; align-items: center; }
+  .visitor-tools button { min-height: 44px; padding: 0 10px; font-size: 12px; }
+  .visitor-composer textarea { height: 68px; padding: 8px 2px; font-size: 16px; }
+  .visitor-send-row { min-height: 46px; }
+  .visitor-send-row .primary-button { min-width: 80px; min-height: 44px; }
+  .visitor-call-panel { right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); left: 8px; width: auto; max-height: 72dvh; overflow-y: auto; }
+  .visitor-call-stage { height: clamp(150px, 32dvh, 240px); }
+  .visitor-call-controls button, #incoming-call-dialog button { min-height: 44px; }
+  dialog { max-height: 85dvh; overflow-y: auto; }
+  .dialog-actions button { min-height: 44px; }
+}

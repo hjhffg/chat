@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系客服 - Bright Support</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/css/visitor.css" />
+  </head>
+  <body>
+    <main class="visitor-app">
+      <header class="visitor-header">
+        <div class="brand-mark">B</div>
+        <div><strong>Bright Support</strong><span>在线客服</span></div>
+        <span id="visitor-status" class="visitor-status">连接中…</span>
+      </header>
+      <section id="welcome-view" class="welcome-view">
+        <div class="welcome-icon">✦</div>
+        <h1>欢迎联系客服</h1>
+        <p>告诉我们您的称呼，客服很快就会为您服务。</p>
+        <label for="visitor-name">您的称呼</label>
+        <input id="visitor-name" maxlength="40" value="访客" />
+        <button id="join-button" class="primary-button">开始聊天</button>
+      </section>
+      <section id="chat-view" class="visitor-chat" hidden>
+        <div class="visitor-chat-heading">
+          <div class="agent-avatar">YL</div>
+          <div><strong>御琳 · 客服专员</strong><span><i></i> 在线为您服务</span></div>
+        </div>
+        <div id="visitor-messages" class="visitor-messages" aria-live="polite">
+          <div class="chat-message agent-message"><span class="message-sender">御琳 · 客服专员</span><div class="bubble">您好！欢迎咨询，请问有什么可以帮您？</div></div>
+        </div>
+        <div class="visitor-composer">
+          <div class="visitor-tools">
+            <button id="visitor-image-button" title="发送图片">▧ 图片</button>
+            <input id="visitor-image-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
+            <button id="visitor-audio-button" title="语音通话">☎ 语音</button>
+            <button id="visitor-video-button" title="视频通话">▣ 视频</button>
+          </div>
+          <textarea id="visitor-input" rows="3" placeholder="输入消息，按 Enter 发送"></textarea>
+          <div class="visitor-send-row"><span>会话仅与客服共享</span><button id="visitor-send-button" class="primary-button">发送</button></div>
+        </div>
+      </section>
+    </main>
+    <section id="visitor-call-panel" class="visitor-call-panel" hidden>
+      <strong id="visitor-call-title">音视频通话</strong>
+      <div class="visitor-call-stage">
+        <div id="visitor-call-placeholder">等待连接…</div>
+        <video id="visitor-remote-video" autoplay playsinline></video>
+        <video id="visitor-local-video" autoplay playsinline muted></video>
+      </div>
+      <div class="visitor-call-controls">
+        <button id="visitor-mute-button">静音</button>
+        <button id="visitor-camera-button">关闭摄像头</button>
+        <button id="visitor-hangup-button" class="hangup-button">结束通话</button>
+      </div>
+    </section>
+    <dialog id="incoming-call-dialog">
+      <h2>收到通话邀请</h2>
+      <p id="incoming-call-message">客服邀请您进行语音通话。</p>
+      <div class="dialog-actions"><button id="decline-call-button">稍后</button><button id="accept-call-button" class="primary-button">接听</button></div>
+    </dialog>
+    <div id="visitor-toast" class="toast" hidden></div>
+    <script src="/js/realtime.js"></script>
+    <script src="/js/visitor.js"></script>
+  </body>
+</html>

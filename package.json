@@ -1,20 +1,11 @@
 {
-  "name": "online-compile",
-  "version": "0.0.1-12",
+  "name": "bright-support",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node app"
+    "start": "node app.js"
   },
   "dependencies": {
-    "express": "3.0.0rc2",
-    "jade": "*",
-    "stylus": "*",
-    "connect": "1.8.7",
-    "mongoose": "3.2.0",
-    "ws": "*"
-  },
-  "subdomain": "online-compile",
-  "engines": {
-    "node": "0.8.x"
+    "express": "^5.1.0"
   }
 }

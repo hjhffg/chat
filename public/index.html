@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Bright Support - 在线客服</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <strong>Bright Support</strong>
+            <span>客服工作台</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active"><span class="nav-icon">▦</span><span>收件箱</span><b id="inbox-count">3</b></button>
+          <button class="nav-item"><span class="nav-icon">◎</span><span>客户</span></button>
+          <button class="nav-item"><span class="nav-icon">◫</span><span>知识库</span></button>
+          <button class="nav-item"><span class="nav-icon">⌁</span><span>数据</span></button>
+        </nav>
+
+        <div class="agent-card">
+          <div class="agent-avatar">YL</div>
+          <div class="agent-meta">
+            <strong>御琳</strong>
+            <span><i></i> 在线</span>
+          </div>
+          <button class="more-button" aria-label="更多">•••</button>
+        </div>
+      </aside>
+
+      <aside id="inbox-panel" class="inbox-panel">
+        <div class="panel-heading">
+          <h1>收件箱</h1>
+          <button class="icon-button" aria-label="筛选">≡</button>
+        </div>
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="visitor-search" type="search" placeholder="搜索访客" />
+        </div>
+        <div class="conversation-tabs">
+          <button class="active" data-filter="open">进行中 <b>3</b></button>
+          <button data-filter="closed">已结束</button>
+        </div>
+        <div id="conversation-list" class="conversation-list"></div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div class="chat-person">
+            <div id="active-avatar" class="person-avatar">林</div>
+            <div>
+              <h2 id="active-name">林小夏</h2>
+              <p><span></span> 正在输入...</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="mobile-inbox-button" class="icon-button mobile-inbox-button" aria-label="打开会话列表" aria-expanded="false">☰</button>
+            <span id="connection-status" class="connection-status">连接中…</span>
+            <button id="invite-button" class="close-button">邀请访客</button>
+            <button id="audio-call-button" class="icon-button call-button" aria-label="语音通话" title="语音通话">☎</button>
+            <button id="video-call-button" class="icon-button call-button" aria-label="视频通话" title="视频通话">▣</button>
+            <button class="icon-button" aria-label="搜索">⌕</button>
+            <button class="icon-button" aria-label="详情">ⓘ</button>
+            <button class="close-button">结束会话</button>
+          </div>
+        </header>
+
+        <div id="message-list" class="message-list" aria-live="polite"></div>
+
+        <footer class="composer">
+          <div class="composer-toolbar">
+            <button title="表情">☺</button>
+            <button id="image-button" title="发送图片">▧ 图片</button>
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
+            <button title="快捷回复">⌘ 快捷回复</button>
+          </div>
+          <textarea id="message-input" rows="3" placeholder="输入消息，按 Enter 发送"></textarea>
+          <div class="composer-footer">
+            <span>Enter 发送 · Shift + Enter 换行</span>
+            <button id="send-button" class="send-button">发送 <span>↑</span></button>
+          </div>
+        </footer>
+      </main>
+
+      <section id="call-panel" class="call-panel" hidden aria-label="通话控制">
+        <div class="call-panel-heading"><strong id="call-title">通话</strong><button id="call-close" aria-label="关闭通话窗口">×</button></div>
+        <div class="call-video-area">
+          <div id="call-placeholder" class="call-placeholder">等待访客接听…</div>
+          <video id="remote-video" autoplay playsinline></video>
+          <video id="local-video" autoplay playsinline muted></video>
+        </div>
+        <div class="call-controls">
+          <button id="mute-button">静音</button>
+          <button id="camera-button">关闭摄像头</button>
+          <button id="hangup-button" class="hangup-button">结束通话</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+      <dialog id="incoming-call-dialog" class="invite-dialog">
+        <form method="dialog">
+          <h2>收到通话邀请</h2>
+          <p id="incoming-call-message">访客邀请您进行通话。</p>
+          <div class="dialog-actions"><button id="decline-call-button">稍后</button><button id="accept-call-button" class="dialog-primary">接听</button></div>
+        </form>
+      </dialog>
+      <dialog id="invite-dialog" class="invite-dialog">
+        <form method="dialog">
+          <button class="dialog-close" aria-label="关闭">×</button>
+          <h2>邀请访客加入会话</h2>
+          <p>把此链接发给访客。对方打开后，即可聊天或接听语音、视频。</p>
+          <div class="invite-link"><input id="invite-link" readonly /><button id="copy-invite">复制</button></div>
+          <small>音视频通话需要双方允许浏览器访问麦克风或摄像头。</small>
+        </form>
+      </dialog>
+
+      <aside class="details-panel">
+        <div class="details-tabs">
+          <button class="active">访客信息</button>
+          <button>快捷回复</button>
+        </div>
+        <section class="details-section">
+          <h3>访客资料</h3>
+          <dl>
+            <div><dt>姓名</dt><dd id="detail-name">林小夏</dd></div>
+            <div><dt>来源</dt><dd>官方网站</dd></div>
+            <div><dt>设备</dt><dd>Mac · Safari</dd></div>
+            <div><dt>地区</dt><dd>上海，中国</dd></div>
+          </dl>
+        </section>
+        <section class="details-section">
+          <h3>标签</h3>
+          <div class="tags">
+            <span>新客户</span><button>+</button>
+          </div>
+        </section>
+        <section class="details-section">
+          <h3>最近活动</h3>
+          <div class="timeline">
+            <div><i></i><p><strong>发起对话</strong><span>刚刚</span></p></div>
+            <div><i></i><p><strong>访问定价页面</strong><span>5分钟前</span></p></div>
+          </div>
+        </section>
+      </aside>
+      <button id="mobile-overlay" class="mobile-overlay" aria-label="关闭会话列表" hidden></button>
+    </div>
+    <script src="/js/realtime.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

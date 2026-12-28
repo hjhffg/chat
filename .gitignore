@@ -5,6 +5,8 @@ cppsrc/*
 *.swp
 *~
 *.css
+!public/css/app.css
+!public/css/visitor.css
 node_modules/*
 public/javascripts/*.swp
 .DS_Store
